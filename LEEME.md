@@ -132,3 +132,11 @@ El catálogo muestra las ofertas de 24 en 24, con un botón «Ver N ofertas más
 - **Cabeceras** (Vercel): `vercel.json` fuerza https, impide meter la web en marcos de otras webs y añade el resto de cabeceras de seguridad. `.vercelignore` deja fuera de la publicación este LEEME y la carpeta `supabase`.
 - **supabase-js** se instala con npm (`@supabase/supabase-js`, versión fija en `package.json`) y va dentro del JavaScript de la web, no desde un CDN externo. Para actualizarlo: `npm install @supabase/supabase-js@VERSIÓN` y `npm run build`.
 - **Aplicar cambios de Supabase**: las migraciones con `supabase db push`; los ajustes de `[auth]` de `supabase/config.toml` con `supabase config push` (o a mano en Authentication > Settings).
+
+## Catálogo piloto de tiendas reales
+
+- `src/data/productos.ts` contiene enlaces directos de Walmart y Best Buy, sin etiquetas de afiliado. La ficha de Best Buy es de AnkerDirect, vendedor de su marketplace.
+- El precio es una captura de la fecha indicada, no una cotización en vivo. Antes de publicar, confirma precio, variante, vendedor y disponibilidad. Solo indica un precio anterior cuando la misma ficha lo muestre.
+- No se copiaron fotos ni se añadieron puntos de precio ficticios. Usa imágenes e historial de un proveedor que permita su publicación; no marques «mínimo en 90 días» sin datos suficientes.
+- Para automatizar, consigue un feed autorizado de tiendas y prueba primero `npm run importar -- feed-walmart.csv feed-bestbuy.csv` en una rama de trabajo. El comando reemplaza el catálogo completo y propone una migración SQL: revisa ambos cambios antes de publicar. No subas credenciales, feeds privados ni claves a GitHub.
+- Si usas comunidad en Supabase, revisa la migración piloto para habilitar votos y comentarios de estos IDs. La vista del catálogo no necesita aplicar la migración.
