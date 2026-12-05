@@ -3,6 +3,7 @@
 import type { AuthError, SupabaseClient, User } from "@supabase/supabase-js";
 import { limpiarAvatar } from "./avatar";
 import { catalogo } from "./catalogo";
+import { permiteAlertas, permiteHistorial } from "./politica-precios";
 import { abrirAcceso, abrirAlertas, cerrarAcceso, i18nActual, useApp, type ModoAcceso } from "./store";
 import { COMUNIDAD, LEGAL } from "./config";
 import { cargarSb, haySesionGuardada, sb } from "./supabase";
@@ -49,7 +50,10 @@ async function cargarCuenta() {
     perfil = pf.data?.usuario || null;
     avatar = pf.data?.avatar ? limpiarAvatar(pf.data.avatar) : null;
     (f.data || []).forEach((r) => favoritos.add(r.producto_id));
-    (sg.data || []).forEach((r) => { seguidos.set(r.producto_id, Number(r.precio_visto)); if (r.precio_objetivo) objetivos.set(r.producto_id, Number(r.precio_objetivo)); if (r.creado) creados.set(r.producto_id, r.creado); });
+    (sg.data || []).forEach((r) => {
+      const p = catalogo().porId.get(r.producto_id);
+      if (!p || !permiteHistorial(p)) return;
+      seguidos.set(r.producto_id, Number(r.precio_visto)); if (r.precio_objetivo) objetivos.set(r.producto_id, Number(r.precio_objetivo)); if (r.creado) creados.set(r.producto_id, r.creado); });
   }
   set({ favoritos, seguidos, objetivos, creados, perfil, avatar });
   // Quien entra sin nombre de usuario (Google o cuentas antiguas) lo elige ahora
@@ -106,9 +110,9 @@ export async function alternarFavorito(id: string) {
 
 export async function alternarSeguir(id: string) {
   if (!COMUNIDAD) return;
+  const p = catalogo().porId.get(id); if (!p || !permiteHistorial(p)) return;
   if (!get().usuario) return pedirCuenta("auth.reasonFollow", () => alternarSeguir(id));
   const cliente = sb(); if (!cliente) return;
-  const p = catalogo().porId.get(id); if (!p) return;
   // Sin precio visible (Amazon con precio de más de 24 h) no se puede crear una alerta; sí quitarla
   if (p.sinPrecio && !get().seguidos.has(id)) return;
   const on = get().seguidos.has(id), antes = get().seguidos.get(id), objAntes = get().objetivos.get(id);
@@ -132,6 +136,7 @@ export async function alternarSeguir(id: string) {
 
 // «Avísame si baja de $X»: precio objetivo de un producto seguido (null = sin objetivo)
 export async function guardarObjetivo(id: string, v: number | null) {
+  const p = catalogo().porId.get(id); if (!p || !permiteAlertas(p)) return false;
   const cliente = sb(); if (!cliente) return false;
   const r = await cliente.from("seguidos").update({ precio_objetivo: v }).eq("producto_id", id);
   if (r.error) { console.error(r.error); return false; }
@@ -144,13 +149,13 @@ export async function guardarObjetivo(id: string, v: number | null) {
 export function bajadas(seguidos: Map<string, number>, objetivos: Map<string, number>) {
   const { porId } = catalogo();
   return [...seguidos].filter(([id, visto]) => {
-    const p = porId.get(id); if (!p || !(p.precio < visto - 0.005)) return false;
+    const p = porId.get(id); if (!p || !permiteAlertas(p) || !(p.precio < visto - 0.005)) return false;
     const obj = objetivos.get(id); return !obj || p.precio <= obj + 0.005;
   }).map(([id]) => id);
 }
 export async function marcarSeguidoVisto(id: string) {
   const cliente = sb(); const p = catalogo().porId.get(id);
-  if (!cliente || !p || !get().seguidos.has(id) || get().seguidos.get(id) === p.precio) return;
+  if (!cliente || !p || !permiteAlertas(p) || !get().seguidos.has(id) || get().seguidos.get(id) === p.precio) return;
   set((s) => { const sg = new Map(s.seguidos); sg.set(id, p.precio); return { seguidos: sg }; });
   const r = await cliente.from("seguidos").update({ precio_visto: p.precio }).eq("producto_id", id);
   if (r.error) console.error(r.error);

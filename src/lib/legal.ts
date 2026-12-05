@@ -26,7 +26,7 @@ const ES: Record<DocLegal, Documento> = {
           "Cuándo aceptaste los Términos y la Política de privacidad, y qué versión.",
           "Votos: son anónimos. Se guardan con un identificador aleatorio de tu navegador y una huella cifrada de tu IP (no se puede revertir para obtener la IP) para evitar votos duplicados.",
           "Datos técnicos y de seguridad: tu dirección IP se usa para limitar abusos (por ejemplo, demasiados intentos) y queda en los registros de seguridad y de actividad de la cuenta.",
-          "En tu navegador (no en nuestros servidores): idioma, modo oscuro, tus votos, el identificador anónimo, tu elección de cookies y la sesión."
+          "En tu navegador (no en nuestros servidores): idioma, modo oscuro, tus votos, el identificador anónimo, la sesión."
         ],
         "No recogemos datos de pago, ubicación precisa ni datos sensibles. No compramos datos a terceros."
       ] },
@@ -34,18 +34,17 @@ const ES: Record<DocLegal, Documento> = {
         "Darte el servicio: cuenta, favoritos, alertas, comentarios y votos.",
         "Seguridad: frenar bots, spam y abusos, y mantener un registro de quién hizo qué cambios en su cuenta.",
         "Cumplir la ley y atender tus solicitudes de privacidad.",
-        "Publicidad, solo si la aceptas (ver la sección 5)."
       ], "No usamos tus datos para entrenar modelos de inteligencia artificial ni los compartimos con nadie para ese fin."] },
       { h: "4. Con quién los compartimos (proveedores)", b: [[
         "Supabase: base de datos y cuentas de usuario.",
         "Vercel y GitHub Pages: alojamiento de la web (reciben tu IP al cargar las páginas).",
         "Cloudflare: red y seguridad de nuestra base de datos y, si está activo, la verificación anti-bots (Turnstile).",
-        "Google: inicio de sesión con Google (si lo usas) y Google AdSense (solo si aceptas la publicidad).",
+        "Google: inicio de sesión con Google (si lo usas).",
         "Tiendas (" + TIENDAS + "): las fotos de los productos se cargan desde sus servidores, que reciben tu IP. Al pulsar un enlace vas a su web, que puede poner sus propias cookies para saber que llegaste desde aquí y pagarnos una comisión."
       ], "Estos proveedores solo pueden usar los datos para prestarnos su servicio, salvo Google y las tiendas, que también los tratan según sus propias políticas. Podemos revelar datos si la ley nos obliga."] },
       { h: "5. Venta y compartición de datos personales", b: [
         "No vendemos tus datos personales a cambio de dinero.",
-        "Si aceptas la publicidad, Google AdSense puede usar cookies e identificadores para mostrarte anuncios personalizados. Según la ley de California eso puede considerarse «compartir» datos para publicidad basada en tu comportamiento. Puedes retirarlo cuando quieras desde «Tus opciones de privacidad» (en el pie de cada página). Si lo rechazas, no se carga ningún código de publicidad.",
+        "No cargamos redes de anuncios ni usamos tus datos para publicidad personalizada en esta web.",
         "Respetamos la señal Global Privacy Control (GPC): si tu navegador la envía, la tratamos como un rechazo."
       ] },
       { h: "6. Cuánto tiempo los guardamos", b: [[
@@ -63,7 +62,7 @@ const ES: Record<DocLegal, Documento> = {
           "Saber y acceder: descarga todos tus datos desde Ajustes de la cuenta → Tus datos → Descargar mis datos.",
           "Corregir: cambia tu usuario, avatar, email y contraseña en Ajustes de la cuenta.",
           "Borrar: Ajustes de la cuenta → Borrar mi cuenta. Por seguridad te pediremos tu contraseña (o volver a entrar con Google) y se borra todo al momento.",
-          "Retirar el permiso de publicidad y oponerte a la venta o compartición: «Tus opciones de privacidad».",
+          "Oponerte a la venta o compartición: consulta «Tus opciones de privacidad» o escríbenos a {email}.",
           "No ser discriminado por ejercer tus derechos: la web funciona igual.",
           "Recurrir una respuesta nuestra, escribiendo a {email} con el asunto «Recurso»."
         ],
@@ -100,15 +99,15 @@ const ES: Record<DocLegal, Documento> = {
   },
   cookies: {
     titulo: "Política de cookies",
-    intro: "Qué guardamos en tu navegador, para qué y cómo cambiar tu elección. Sin tu permiso solo se usa lo imprescindible.",
+    intro: "Qué guardamos en tu navegador y cómo borrar esos datos.",
     secciones: [
       { h: "1. Imprescindibles (siempre activas)", b: [
         "Se guardan en el almacenamiento local de tu navegador y no se usan para rastrearte:",
-        ["radar-idioma y radar-tema: idioma y modo oscuro.", "radar-visitante y radar-mis-votos: identificador anónimo y tus votos.", "radar-cookies: tu elección sobre la publicidad y su fecha.", "radar-recordar y sb-…-auth-token: tu sesión, si entras en tu cuenta.", "radar-evento-cerrado: si cerraste el aviso de rebajas.", "Verificación anti-bots de Cloudflare (Turnstile), si está activa en los formularios de cuenta."]
+        ["radar-idioma y radar-tema: idioma y modo oscuro.", "radar-visitante y radar-mis-votos: identificador anónimo y tus votos.", "radar-recordar y sb-…-auth-token: tu sesión, si entras en tu cuenta.", "radar-evento-cerrado: si cerraste el aviso de rebajas.", "Verificación anti-bots de Cloudflare (Turnstile), si está activa en los formularios de cuenta."]
       ] },
-      { h: "2. Publicidad (solo si la aceptas)", b: ["Google AdSense usa cookies e identificadores (por ejemplo __gads, __gpi o IDE) para mostrar anuncios, medirlos y, en su caso, personalizarlos. Mientras no aceptes, el código de AdSense no se descarga. Más información en la política de Google: policies.google.com/technologies/ads."] },
+      { h: "2. Publicidad", b: ["Esta web no carga redes de anuncios ni instala sus cookies."] },
       { h: "3. Cookies de las tiendas", b: ["Al pulsar «Ver en…» vas a la web de la tienda. Esa web puede poner sus propias cookies para saber que llegaste desde Radar de Ofertas (así nos paga la comisión). Esas cookies son de la tienda y se rigen por su política."] },
-      { h: "4. Cómo cambiar tu elección", b: ["Pulsa «Tus opciones de privacidad» en el pie de cualquier página. Si tu navegador envía la señal Global Privacy Control, la tratamos como un rechazo. También puedes borrar los datos de esta web desde los ajustes de tu navegador."] }
+      { h: "4. Cómo borrar los datos", b: ["Puedes borrar los datos de esta web desde los ajustes de tu navegador. Consulta «Tus opciones de privacidad» en el pie de página."] }
     ]
   },
   creditos: {
@@ -139,7 +138,7 @@ const EN: Record<DocLegal, Documento> = {
           "When you accepted the Terms and Privacy Policy, and which version.",
           "Votes: anonymous. Stored with a random browser ID and a keyed one-way hash of your IP address (it cannot be reversed to get your IP) to prevent duplicate votes.",
           "Technical and security data: your IP address is used to rate-limit abuse (for example, too many attempts) and is kept in security and account activity logs.",
-          "In your browser (not on our servers): language, dark mode, your votes, the anonymous ID, your cookie choice and your sign-in session."
+          "In your browser (not on our servers): language, dark mode, your votes, the anonymous ID, your sign-in session."
         ],
         "We do not collect payment information, precise location or sensitive personal information. We do not buy data from third parties."
       ] },
@@ -147,18 +146,17 @@ const EN: Record<DocLegal, Documento> = {
         "To provide the service: accounts, favorites, alerts, comments and votes.",
         "Security: to stop bots, spam and abuse, and keep a record of changes made to accounts.",
         "To comply with the law and respond to your privacy requests.",
-        "Advertising, only if you accept it (see section 5)."
       ], "We do not use your information to train artificial intelligence models, and we do not share it with anyone for that purpose."] },
       { h: "4. Who we share it with (service providers)", b: [[
         "Supabase: database and user accounts.",
         "Vercel and GitHub Pages: website hosting (they receive your IP address when pages load).",
         "Cloudflare: network and security for our database and, if enabled, bot verification (Turnstile).",
-        "Google: Sign in with Google (if you use it) and Google AdSense (only if you accept ads).",
+        "Google: Sign in with Google (if you use it).",
         "Stores (" + STORES + "): product images load from their servers, which receive your IP address. When you click a link you go to their site, which may set its own cookies to know you came from us and pay us a commission."
       ], "These providers may only use the information to provide their services to us, except Google and the stores, which also process it under their own policies. We may disclose information when required by law."] },
       { h: "5. Sale and sharing of personal information", b: [
         "We do not sell your personal information for money.",
-        "If you accept ads, Google AdSense may use cookies and identifiers to show you personalized ads. Under California law this may be considered \"sharing\" for cross-context behavioral advertising. You can opt out at any time from \"Your Privacy Choices\" (in the footer of every page). If you decline, no advertising code loads.",
+        "We do not load ad networks or use your information for personalized ads on this site.",
         "We honor the Global Privacy Control (GPC) signal: if your browser sends it, we treat it as an opt-out."
       ] },
       { h: "6. How long we keep it", b: [[
@@ -176,7 +174,7 @@ const EN: Record<DocLegal, Documento> = {
           "Know and access: download all your data from Account settings → Your data → Download my data.",
           "Correct: change your username, avatar, email and password in Account settings.",
           "Delete: Account settings → Delete my account. For security we ask for your password (or to sign in with Google again), and everything is deleted immediately.",
-          "Opt out of ads and of the sale or sharing of personal information: \"Your Privacy Choices\".",
+          "Opt out of the sale or sharing of personal information: see \"Your Privacy Choices\" or contact us at {email}.",
           "Non-discrimination for exercising your rights: the site works the same.",
           "Appeal our response by emailing {email} with the subject \"Appeal\"."
         ],
@@ -213,15 +211,15 @@ const EN: Record<DocLegal, Documento> = {
   },
   cookies: {
     titulo: "Cookie Policy",
-    intro: "What we store in your browser, why, and how to change your choice. Without your permission only what is strictly necessary is used.",
+    intro: "What we store in your browser, why, and how to clear it.",
     secciones: [
       { h: "1. Strictly necessary (always on)", b: [
         "Stored in your browser's local storage and never used to track you:",
-        ["radar-idioma and radar-tema: language and dark mode.", "radar-visitante and radar-mis-votos: anonymous ID and your votes.", "radar-cookies: your advertising choice and its date.", "radar-recordar and sb-…-auth-token: your session, if you sign in.", "radar-evento-cerrado: whether you closed the sale banner.", "Cloudflare bot verification (Turnstile), if enabled on account forms."]
+        ["radar-idioma and radar-tema: language and dark mode.", "radar-visitante and radar-mis-votos: anonymous ID and your votes.", "radar-recordar and sb-…-auth-token: your session, if you sign in.", "radar-evento-cerrado: whether you closed the sale banner.", "Cloudflare bot verification (Turnstile), if enabled on account forms."]
       ] },
-      { h: "2. Advertising (only if you accept)", b: ["Google AdSense uses cookies and identifiers (for example __gads, __gpi or IDE) to show ads, measure them and, where applicable, personalize them. Until you accept, AdSense code is not downloaded. More information in Google's policy: policies.google.com/technologies/ads."] },
+      { h: "2. Advertising", b: ["This site does not load ad networks or set their cookies."] },
       { h: "3. Store cookies", b: ["When you click \"See at…\" you go to the store's website. That site may set its own cookies to know you came from Deal Radar (that is how it pays us a commission). Those cookies belong to the store and follow its policy."] },
-      { h: "4. How to change your choice", b: ["Click \"Your Privacy Choices\" in the footer of any page. If your browser sends the Global Privacy Control signal, we treat it as an opt-out. You can also clear this site's data from your browser settings."] }
+      { h: "4. How to clear data", b: ["You can clear this site’s data in your browser settings. See \"Your Privacy Choices\" in the footer."] }
     ]
   },
   creditos: {

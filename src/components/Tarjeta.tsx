@@ -1,6 +1,7 @@
 import { Bell, BellRing, CircleCheck, Clock, Heart, Plus } from "lucide-react";
 import Image from "next/image";
 import { analisis, money, quedan } from "@/lib/catalogo";
+import { permiteAlertas } from "@/lib/politica-precios";
 import { COMUNIDAD, TIENDAS } from "@/lib/config";
 import { alternarFavorito, alternarSeguir } from "@/lib/cuenta";
 import { abrirFicha, alternarComparar, useApp, useI18n } from "@/lib/store";
@@ -54,7 +55,7 @@ export function Tarjeta({ p, prioridad, entrada }: { p: Producto; prioridad?: 0 
               className={cx(accion, "latido", fav ? "border-rose-200 bg-rose-50 text-rose-600" : "border-slate-200/70 bg-card/95 text-slate-600 hover:text-rose-500")}>
               <Heart className={cx(fav && "fill-current")} aria-hidden="true" />
             </button>
-            {!p.sinPrecio && <button type="button" aria-pressed={seg} aria-label={t(seg ? "follow.on" : "follow.add")} title={t(seg ? "follow.on" : "follow.add")} onClick={() => alternarSeguir(p.id)}
+            {permiteAlertas(p) && <button type="button" aria-pressed={seg} aria-label={t(seg ? "follow.on" : "follow.add")} title={t(seg ? "follow.on" : "follow.add")} onClick={() => alternarSeguir(p.id)}
               className={cx(accion, "latido", seg ? "border-transparent bg-[#b45309] text-white" : "border-slate-200/70 bg-card/95 text-slate-600 hover:text-amber-600")}>
               {seg ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}
             </button>}

@@ -201,6 +201,3 @@
 @keyframes ventana { from { opacity: 0; transform: scale(0.97) translateY(6px); } }
 @keyframes ava-pop { from { opacity: 0; transform: translateY(-4px); } }
 @keyframes logo-gira { to { transform: rotate(-360deg); } }
-
-/* Anuncio de AdSense ya colocado */
-.adsbygoogle { display: block; }

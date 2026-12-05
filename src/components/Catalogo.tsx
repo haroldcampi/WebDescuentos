@@ -6,7 +6,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { catalogo, filtrar, money, precioMaximo } from "@/lib/catalogo";
 import { alternarSeguir, bajadas } from "@/lib/cuenta";
 import { abrirAcceso, abrirFicha, cambiarFiltros, irAVista, limpiarFiltros, useApp, useI18n, verMas } from "@/lib/store";
-import { Anuncio } from "./Anuncio";
 import { GestionAlertas } from "./GestionAlertas";
 import { Tarjeta } from "./Tarjeta";
 import { BTN, GHOST, LINKBTN, cx } from "./ui";
@@ -66,7 +65,6 @@ export function Catalogo() {
 
         <div className="min-w-0">
 
-      <Anuncio sitio="superior" margen="mb-5" alto="min-h-24" />
 
       {lista.length ? (
         <section ref={rejilla} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 xl:gap-3" aria-labelledby="titulo">
@@ -84,7 +82,6 @@ export function Catalogo() {
         </button>
       )}
 
-      <Anuncio sitio="inferior" margen="mt-8" alto="min-h-24" />
         </div>
       </div>
     </main>

@@ -18,17 +18,17 @@ Vercel detecta Next.js y ejecuta `npm run build` solo en cada push. Para Hosting
 
 | Archivo | Para qué sirve |
 |---|---|
-| `src/pages/index.tsx` | La página: orden de las secciones y los 3 espacios de anuncios. |
-| `src/pages/_document.tsx` | El `<head>`: fuentes, iconos, verificación de Impact, AdSense y el script del tema. |
+| `src/pages/index.tsx` | La página: orden de las secciones. |
+| `src/pages/_document.tsx` | El `<head>`: fuentes, iconos, verificación de Impact y el script del tema. |
 | `src/components/` | Cada parte de la web (cabecera, catálogo, tarjeta, ficha, comparador, cuenta…), con sus estilos en clases de Tailwind. |
 | `src/components/ui.ts` | Estilos que se repiten (botones, campos, etiquetas). |
 | `src/styles/globals.css` | Colores, letras y medidas del diseño (`@theme` de Tailwind), modo oscuro y animaciones. |
-| `src/lib/config.ts` | Ajustes: AdSense, Supabase, colores de tiendas, eventos de rebajas, tamaño de las tandas. |
+| `src/lib/config.ts` | Ajustes: Supabase, colores de tiendas, eventos de rebajas, tamaño de las tandas. |
 | `src/lib/catalogo.ts` | Descuentos, urgencia, historial de precios, filtros, orden y grupos. |
 | `src/lib/i18n/textos.ts` | Todos los textos en español e inglés. |
 | `src/data/productos.ts` | **Tu catálogo.** Cada producto: tienda, categoría, precio, precio anterior, fotos y tu enlace de afiliado. |
 | `scripts/importar-feed.ts` | Convierte los feeds CSV de las redes de afiliados en `src/data/productos.ts`. |
-| `public/` | Archivos que se publican tal cual: iconos, `manifest.webmanifest`, `sw.js`, `ads.txt`. |
+| `public/` | Archivos que se publican tal cual: iconos, `manifest.webmanifest`, `sw.js`. |
 
 Los 31 productos que trae son de ejemplo (precios y enlaces no son reales). Las imágenes de colores son provisionales y se sustituyen solas cuando un producto tiene fotos en `imagenes`.
 
@@ -85,19 +85,15 @@ El bloque `BUSQUEDA_TIENDAS` de `src/lib/config.ts` (enlaces de búsqueda de cad
 - **Eventos**: la franja de Black Friday y Cyber Monday sale sola en los 60 días previos. Añade o cambia eventos en el bloque `EVENTOS` de `src/lib/config.ts`.
 - **Ofertas de la comunidad**: lo que envían los usuarios llega a Supabase, tabla `ofertas_enviadas`, con estado `pendiente`. Revísalas allí; si una es buena, añádela a `src/data/productos.ts` y cambia su estado a `publicada` (o `rechazada`).
 
-## Google AdSense
+## Rama de lanzamiento: afiliación a Walmart
 
-Tu código de AdSense (`ca-pub-6410047185817436`) ya está en el `<head>` de `src/pages/_document.tsx`, y `public/ads.txt` está creado.
+Según los [términos de Walmart, sección 3(a)](https://affiliates.walmart.com/terms), en esta rama no se muestran alertas, historial ni mínimos de 90 días para sus productos. El importador tampoco registra historial de Walmart. Nombra los archivos de esa tienda `feed-walmart.csv` (o `feed-walmart-us.csv`) para identificarla incluso si el catálogo indica un vendedor externo. Los favoritos y los enlaces de compra se mantienen. Los permisos de otras tiendas se revisan por separado.
 
-1. **Bloques de anuncio**: en AdSense, ve a *Anuncios > Por bloque de anuncios* y crea un anuncio **de display** para cada espacio (superior, lateral e inferior). Copia su número `data-ad-slot` y pégalo en el bloque `ADSENSE` de `src/lib/config.ts`. Hasta entonces, cada espacio enseña el recuadro «Publicidad».
-2. **Sin anuncios entre productos**: la web nunca pone anuncios dentro de la lista. En AdSense, en *Anuncios > Por sitio*, desactiva los **anuncios automáticos** (o al menos los anuncios «in-page»), porque si están activos Google decide solo dónde ponerlos y podría meterlos entre productos.
-3. **ads.txt**: Google lo busca en la raíz del dominio (`tudominio.com/ads.txt`). Con un dominio propio funciona tal cual. En `haroldcampi.github.io/WebDescuentos/` no está en la raíz: tendría que ir en un repositorio llamado `haroldcampi.github.io`.
-
-Google exige contenido propio además de los productos para aprobar la web; conviene añadir guías o reseñas.
+La web no carga AdSense ni incluye bloques publicitarios, la etiqueta de cuenta o `ads.txt`. Antes de publicar, completa los datos legales en `src/lib/config.ts`, verifica precio, disponibilidad y las reglas de cada tienda. Para un precio de Walmart después de la aprobación, usa los datos y enlaces autorizados por el programa.
 
 ## Aviso legal
 
-El pie ya incluye la frase obligatoria de Amazon ("Como Afiliado de Amazon, obtengo ingresos…") y el aviso de los demás programas. Añade una página de privacidad antes de activar AdSense.
+El pie ya incluye la frase obligatoria de Amazon ("Como Afiliado de Amazon, obtengo ingresos…") y el aviso de los demás programas. Revisa la página de privacidad antes de publicar.
 
 ## Diseño (octubre 2026)
 
@@ -128,7 +124,7 @@ El catálogo muestra las ofertas de 24 en 24, con un botón «Ver N ofertas más
   - `select * from seguridad.actividad_cuentas;` registros y peticiones de contraseña por IP en 24 h.
   - Supabase > Logs > Auth para intentos de entrada fallidos.
 - **Contraseñas**: las guarda Supabase con bcrypt (la web nunca las ve guardadas). Mínimo 8 caracteres con letras y números. Los enlaces de recuperación caducan a los 30 minutos y sirven una sola vez.
-- **Navegador**: `vercel.json` envía una política de contenido (cabecera `Content-Security-Policy`) que solo deja ejecutar JavaScript de esta web y de Google AdSense. Si añades un script en línea o de otro dominio, añádelo a esa cabecera o el navegador lo bloqueará. Si cambias el script del tema (`SCRIPT_TEMA` en `src/pages/_document.tsx`), recalcula su `sha256` y cámbialo en `vercel.json`: `npm run build` avisa y falla si algún script en línea no está permitido. Por eso la web se compila con webpack (`next build --webpack`) y con Pages Router: Turbopack y el App Router meten scripts de arranque en línea que la CSP bloquearía.
+- **Navegador**: `vercel.json` envía una política de contenido (cabecera `Content-Security-Policy`) que restringe los orígenes desde los que se puede ejecutar JavaScript. Si añades un script en línea o de otro dominio, añádelo a esa cabecera o el navegador lo bloqueará. Si cambias el script del tema (`SCRIPT_TEMA` en `src/pages/_document.tsx`), recalcula su `sha256` y cámbialo en `vercel.json`: `npm run build` avisa y falla si algún script en línea no está permitido. Por eso la web se compila con webpack (`next build --webpack`) y con Pages Router: Turbopack y el App Router meten scripts de arranque en línea que la CSP bloquearía.
 - **Cabeceras** (Vercel): `vercel.json` fuerza https, impide meter la web en marcos de otras webs y añade el resto de cabeceras de seguridad. `.vercelignore` deja fuera de la publicación este LEEME y la carpeta `supabase`.
 - **supabase-js** se instala con npm (`@supabase/supabase-js`, versión fija en `package.json`) y va dentro del JavaScript de la web, no desde un CDN externo. Para actualizarlo: `npm install @supabase/supabase-js@VERSIÓN` y `npm run build`.
 - **Aplicar cambios de Supabase**: las migraciones con `supabase db push`; los ajustes de `[auth]` de `supabase/config.toml` con `supabase config push` (o a mano en Authentication > Settings).

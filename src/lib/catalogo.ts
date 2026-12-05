@@ -1,5 +1,6 @@
 /* Lógica del catálogo sin pantalla: prepara los productos, calcula descuentos, urgencia, historial de precios,
    filtra, ordena y agrupa. La usan los componentes de src/components. */
+import { permiteHistorial } from "./politica-precios";
 import { PRODUCTOS } from "@/data/productos";
 import { AMAZON_PRECIO_HORAS } from "./config";
 import { catEn, type I18n, type T } from "./i18n";
@@ -72,6 +73,7 @@ function preparar(p: ProductoBase): Producto {
   const descuento = !sinPrecio && p.precioAnterior && p.precioAnterior > p.precio ? Math.round((1 - p.precio / p.precioAnterior) * 100) : 0;
   const r = {
     ...p,
+    ...(!permiteHistorial(p) ? { historial: undefined } : {}),
     ...(sinPrecio ? { historial: [], errorPrecio: false, precioAnterior: undefined } : {}),
     sinPrecio,
     descuento,
@@ -99,6 +101,7 @@ export function catalogo() {
 /* Historial de precios (campo «historial»): mínimo, máximo y media de los últimos 90 días,
    y aviso de descuento dudoso cuando el «precio antes» no aparece en el historial */
 export function analisis(p: Producto) {
+  if (!permiteHistorial(p)) return null;
   const h = (p.historial || []).filter((x) => Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && isFinite(x[1]));
   if (h.length < 4) return null;
   const corte = new Date(reloj.ahora - 90 * DIA).toISOString().slice(0, 10);

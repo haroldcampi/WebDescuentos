@@ -6,7 +6,8 @@
 import { BellRing, ChevronRight, CircleCheck, ExternalLink, Flame, LineChart, Pencil, Plus, RefreshCw, Search, ShieldCheck, Target, Trash2, TrendingDown } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { analisis, catalogo, contar, money, urlSegura } from "@/lib/catalogo";
+import { analisis, catalogo, money, urlSegura } from "@/lib/catalogo";
+import { permiteAlertas } from "@/lib/politica-precios";
 import { alternarSeguir, guardarObjetivo } from "@/lib/cuenta";
 import { abrirAcceso, abrirFicha, irAVista, useApp, useI18n } from "@/lib/store";
 import type { Producto } from "@/lib/tipos";
@@ -30,9 +31,10 @@ export function GestionAlertas() {
   const [filtro, setFiltro] = useState<"todas" | "rastreando" | "alcanzadas">("todas");
   const [texto, setTexto] = useState(""), [tienda, setTienda] = useState(""), [orden, setOrden] = useState<"cerca" | "bajada" | "recientes">("cerca");
 
-  const { porId, lista: todo } = catalogo();
+  const { porId, lista } = catalogo();
+  const todo = lista.filter(permiteAlertas);
   const alertas: Alerta[] = useMemo(() => [...seguidos].flatMap(([id, visto]) => {
-    const p = porId.get(id); if (!p || p.sinPrecio) return [];
+    const p = porId.get(id); if (!p || !permiteAlertas(p)) return [];
     const meta = objetivos.get(id), estado = estadoDe(p.precio, visto, meta);
     const progreso = meta ? (visto > meta ? Math.min(1, Math.max(0, (visto - p.precio) / (visto - meta))) : 1) : estado === "bajada" ? 1 : 0;
     return [{ p, visto, meta, creado: creados.get(id), estado, progreso }];
@@ -41,7 +43,7 @@ export function GestionAlertas() {
   const logradas = alertas.filter((a) => a.estado !== "rastreando");
   const conMeta = alertas.filter((a) => a.meta);
   const ahorro = alertas.reduce((n, a) => n + (a.p.ahorro || 0), 0);
-  const tiendas = contar("tienda").map(([n]) => n);
+  const tiendas = [...new Set(todo.map((p) => p.tienda))].sort((a, b) => a.localeCompare(b, "es"));
   const comprobado = todo.reduce<string>((m, p) => ((p.actualizado || "") > m ? p.actualizado || "" : m), "");
 
   const q = texto.trim().toLowerCase();

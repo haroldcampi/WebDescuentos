@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Head, Html, Main, NextScript } from "next/document";
-import { ADSENSE, SUPABASE } from "@/lib/config";
+import { SUPABASE } from "@/lib/config";
 
 /* SEGURIDAD (CSP): la política de contenido está en vercel.json (cabecera Content-Security-Policy).
    Si añades un script en línea o de otro dominio, añádelo allí o el navegador lo bloqueará.
@@ -39,9 +39,6 @@ export default function Documento() {
         {/* IMPACT: verificación del sitio (afiliados de Walmart, Target, Best Buy, Home Depot y Lowe's) */}
         <meta name="impact-site-verification" {...{ value: "b43df43f-daac-4433-90e4-e32c89bf35a0" }} />
         <meta name="impact-site-verification" {...{ value: "e47def77-022a-4476-b6ef-abbc0ac523d2" }} />
-        {/* GOOGLE ADSENSE: identifica la cuenta aunque el script se cargue más tarde (ver src/pages/_app.tsx) */}
-        <meta name="google-adsense-account" content={ADSENSE.cliente} />
-        {/* La fuente (next/font) y el script de AdSense (al primer gesto del visitante) se cargan desde src/pages/_app.tsx */}
       </HeadConCss>
       <body>
         <Main />

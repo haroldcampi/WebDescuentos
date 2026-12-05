@@ -3,16 +3,6 @@
 // Máximo de productos en el comparador
 export const MAX_COMPARAR = 4;
 
-/* GOOGLE ADSENSE
-   Crea en AdSense (Anuncios > Por bloque de anuncios) un anuncio «de display» por cada espacio
-   y pega aquí su número data-ad-slot. Mientras esté vacío, ese espacio no se muestra.
-   «superior» va encima de la lista de ofertas e «inferior» debajo; «lateral» ya no se usa (el diseño no tiene panel lateral).
-   Nunca se ponen anuncios dentro de la lista de productos. */
-export const ADSENSE = {
-  cliente: "ca-pub-6410047185817436",
-  bloques: { superior: "", lateral: "", inferior: "" } as Record<"superior" | "lateral" | "inferior", string>
-};
-
 /* COMUNIDAD (votos, comentarios y cuentas) con Supabase.
    La URL del proyecto y su clave pública "anon" (Supabase > Project Settings > API).
    Si las dejas vacías, la web funciona igual pero sin votos, comentarios ni cuentas. */

@@ -5,6 +5,7 @@ import { BellRing, Check, Plus, ChevronLeft, ChevronRight, CircleCheck, Clock, L
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { DIA, analisis, catalogo, cuentaAtras, finDe, money } from "@/lib/catalogo";
+import { permiteAlertas, permiteHistorial } from "@/lib/politica-precios";
 import { COMUNIDAD } from "@/lib/config";
 import { alternarSeguir, guardarObjetivo, marcarSeguidoVisto, pedirCuenta } from "@/lib/cuenta";
 import { alternarComparar, cerrarFicha, useApp, useI18n } from "@/lib/store";
@@ -145,8 +146,8 @@ function Detalle({ p, foto, ver }: { p: Producto; foto: number; ver: (k: number)
           </div>
         </div>
 
-        <Grafica p={p} />
-        {COMUNIDAD && !p.sinPrecio && <AlertaPrecio p={p} />}
+        {permiteHistorial(p) && <Grafica p={p} />}
+        {COMUNIDAD && permiteAlertas(p) && <AlertaPrecio p={p} />}
         <Compartir p={p} />
         {COMUNIDAD && <Comentarios id={p.id} />}
       </div>

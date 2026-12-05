@@ -13,6 +13,7 @@
   Cada red llama distinto a las columnas. Ajusta el bloque COLUMNAS si hace falta:
   a la izquierda el campo de la web, a la derecha los nombres posibles en el CSV.
 */
+import { permiteHistorial } from "../src/lib/politica-precios.ts";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -60,6 +61,8 @@ function convertir(archivo: string): Fila[] {
   // Para las imágenes se usan TODAS las columnas que parezcan de imagen
   const colsImg = cab.map((h, i) => (COLUMNAS.imagenes.includes(h) ? i : -1)).filter((i) => i >= 0);
   const tiendaPorDefecto = path.basename(archivo).replace(/^feed-|\.csv$/gi, "");
+  // Un feed de Walmart puede traer el nombre de un vendedor tercero en la columna merchant.
+  const esFeedWalmart = !permiteHistorial({ tienda: tiendaPorDefecto });
   const hoy = new Date().toISOString().slice(0, 10);
 
   return filas.map((f, n) => {
@@ -73,7 +76,7 @@ function convertir(archivo: string): Fila[] {
          Sin enlace válido la fila se descarta más abajo; el número de fila solo queda como último recurso. */
       id: `${tiendaPorDefecto.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) || "feed"}-${createHash("sha256").update(v("enlace") || `fila-${n + 1}`).digest("hex").slice(0, 12)}`,
       titulo: v("titulo"),
-      tienda: v("tienda") || tiendaPorDefecto,
+      tienda: esFeedWalmart ? "Walmart" : v("tienda") || tiendaPorDefecto,
       categoria: (v("categoria").split(/>|\//).pop() || "Otros").trim(),
       precio, precioAnterior: anterior,
       imagenes: [...new Set(imagenes)],
@@ -117,12 +120,13 @@ function historialAnterior(): Historial {
 const previos = historialAnterior();
 const limite = new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10);
 for (const p of todos) {
+  if (!permiteHistorial(p)) continue;
   const h = (previos.get(p.id) || []).filter((x) => Array.isArray(x) && x[0] >= limite && x[0] !== p.actualizado);
   h.push([p.actualizado, p.precio as number]);
   p.historial = h;
 }
 fs.writeFileSync(salida, `// Generado por scripts/importar-feed.ts el ${new Date().toISOString()}\nimport type { ProductoBase } from "@/lib/tipos";\n\nexport const PRODUCTOS: ProductoBase[] = [\n${todos.map((p) => "  " + JSON.stringify(p)).join(",\n")}\n];\n`);
-fs.writeFileSync(archivoHistorial, JSON.stringify(Object.fromEntries(todos.map((p) => [p.id, p.historial])), null, 1) + "\n");
+fs.writeFileSync(archivoHistorial, JSON.stringify(Object.fromEntries(todos.filter(permiteHistorial).map((p) => [p.id, p.historial])), null, 1) + "\n");
 console.log(`Listo: ${todos.length} productos guardados en ${salida}`);
 // La base de datos solo admite votos y comentarios de productos de su lista: se genera la migración que la pone al día
 const migracion = escribirMigracionProductos(todos.map((p) => p.id));

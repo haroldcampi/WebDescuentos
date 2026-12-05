@@ -4,6 +4,7 @@ import { ArrowUpDown, Bell, BellRing, Check, ChevronDown, ChevronRight, Heart, L
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
 import { catalogo, categoriasOrdenadas, contar, money, ORDENES } from "@/lib/catalogo";
+import { permiteAlertas } from "@/lib/politica-precios";
 import { COMUNIDAD } from "@/lib/config";
 import { bajadas, nombreUsuario, salir } from "@/lib/cuenta";
 import { guardarIdioma, idiomaEnDireccion, IDIOMAS, type Idioma } from "@/lib/i18n";
@@ -130,7 +131,7 @@ function Alertas() {
   const baj = montado ? bajadas(seguidos, objetivos) : [];
   const lab = baj.length ? t("alert.bellN", { n: baj.length }) : t("d.alerts");
   const { porId } = catalogo();
-  const ids = [...seguidos.keys()].filter((id) => porId.has(id) && !porId.get(id)!.sinPrecio).sort((a, b) => Number(baj.includes(b)) - Number(baj.includes(a)));
+  const ids = [...seguidos.keys()].filter((id) => { const p = porId.get(id); return p && permiteAlertas(p); }).sort((a, b) => Number(baj.includes(b)) - Number(baj.includes(a)));
   const elegir = (fn: () => void) => () => { setAbierto(false); fn(); };
   return (
     <div className="relative" ref={caja} onKeyDown={(e) => { if (e.key === "Escape") { setAbierto(false); btn.current?.focus(); } }}>
